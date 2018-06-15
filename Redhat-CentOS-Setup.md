@@ -72,6 +72,7 @@ touch /usr/lib/oracle/11.2/client64/network/admin/tnsnames.ora
 ```
 Create a file at this location `/etc/profile.d/client.sh`
 Edit that file so that it has the following content:
+
 ```
 export ORACLE_HOME=/usr/lib/oracle/11.2/client64
 export PATH=$PATH:$ORACLE_HOME/bin
