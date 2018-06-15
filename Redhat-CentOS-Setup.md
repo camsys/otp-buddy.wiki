@@ -33,3 +33,12 @@ rvm install 2.3.7
 ```
 rvm use 2.3.7 --default
 ```
+
+# Download OTP Buddy
+OTP Buddy will be installed in the /var directory.
+
+```
+cd /var
+git clone https://github.com/camsys/otp-buddy.git
+cd otp-buddy
+```
