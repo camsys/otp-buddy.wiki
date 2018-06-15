@@ -112,7 +112,7 @@ bundle install --without=pg
 ```
 
 # Configure Rails to use Oracle DB
-Edit /var/otp-buddy/config/database.yml and past in the following snippet.
+Edit /var/otp-buddy/config/database.yml and replace what is there with the following snippet.
 
 ```
 default: &default
@@ -133,7 +133,7 @@ You will need to replace the following text to match your connection details:
 ```
 YOUR-DB-URL
 YOUR-DB-PORT
-YOUR-DB-NAME
+YOUR-DB-NAME (e.g., in the sample used in tnsnames.ora, we used RTDDEV)
 YOUR-DB-PASSWORD
 YOUR-DB-USERNAME
 ```
