@@ -44,6 +44,28 @@ cd otp-buddy
 ```
 <Check out procedures>
 
+# Install the Oracle Database Tools
+
+### Download the Tools
+You will have to download following tools from Oracle and store them in a temporary folder on your Otp Buddy server.
+```
+oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
+oracle-instantclient11.2-sqlplus-11.2.0.4.0-1.x86_64.rpm
+oracle-instantclient11.2-devel-11.2.0.4.0-1.x86_64.rpm
+```
+These were downloaded from here:
+http://www.oracle.com/technetwork/topics/linuxx86-64soft-092277.html
+
+You will need to create an account and accept their license before downloading.
+
+### Install the Tools
+
+`cd` into the temp directory that you created to download these tools into and execute the following command to install all three.
+
+```
+sudo yum localinstall oracle* --nogpgcheck
+```
+
 # Updating
 
 <How to update to a new release.>
