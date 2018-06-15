@@ -9,6 +9,8 @@ Login to the server via ssh or your preferred method.
 yum install gcc-c++ patch readline readline-devel zlib zlib-devel
 yum install libyaml-devel libffi-devel openssl-devel make
 yum install bzip2 autoconf automake libtool bison iconv-devel sqlite-devel
+yum install https://download1.rpmfusion.org/free/el/rpmfusion-free-release-7.noarch.rpm
+yum install geos-devel
 ```
 
 ### Install GIT
