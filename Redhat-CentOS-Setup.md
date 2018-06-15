@@ -42,3 +42,8 @@ cd /var
 git clone https://github.com/camsys/otp-buddy.git
 cd otp-buddy
 ```
+<Check out procedures>
+
+# Updating
+
+<How to update to a new release.>
