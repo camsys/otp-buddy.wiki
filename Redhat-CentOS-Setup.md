@@ -193,6 +193,14 @@ cd /var/otp-buddy
 passenger-config --ruby-command
 ```
 
+Run the following commands to make these changes take effect
+
+```
+nginx -s reload
+
+sudo service nginx restart
+```
+
 ### Set Security
 
 If SE Linux is running, you may need to disable it by running
