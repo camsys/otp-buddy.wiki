@@ -209,7 +209,7 @@ One example currently is hosted here: https://s3.amazonaws.com/rtd-dev-bin/otpcn
 ### Edit Mail Settings
 In order for the Synonyms, Landmarks, Stops, and Blacklisted Places loader to send alerts, you will need to configure the mail server.
 
-To do this create a new file at `/var/otp-buddy/config/application.yml, and paste in the contents from below:
+To do this create a new file at `/var/otp-buddy/config/application.yml`, and paste in the contents from below:
 The specific configs will need to be edited to match your email server and google API settings.
 
 ```
