@@ -19,3 +19,4 @@ Install Ruby
 ```
 curl -L get.rvm.io | bash -s stable
 ```
+A common error here: <LINK TO IT>
