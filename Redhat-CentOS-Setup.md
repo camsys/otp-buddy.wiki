@@ -103,6 +103,45 @@ Logout and log back in or run the following:
 ```
 sh /etc/profile.d/client.sh
 ```
+
+# Install OTP Buddy Dependencies 
+```
+cd /var/otp-buddy
+gem install bundler
+bundle install --without=pg
+```
+
+# Configure Rails to use Oracle DB
+Edit /var/otp-buddy/config/database.yml and past in the following snippet.
+
+```
+default: &default
+ adapter: oracle_enhanced
+ encoding: unicode
+ # For details on connection pooling, see rails configuration guide
+ # http://guides.rubyonrails.org/configuring.html#database-pooling
+ pool: 5
+
+production:
+ <<: *default
+ adapter: oracle_enhanced
+ database: (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(Host=YOUR-DB-URL)(Port=YOUR-DB-PORT))(CONNECT_DATA=(SERVICE_NAME=YOUR-DB-NAME)))
+ password: YOUR-DB-PASSWORD
+ username: YOUR-DB-USERNAME
+```
+You will need to replace the following text to match your connection details:
+```
+YOUR-DB-URL
+YOUR-DB-PORT
+YOUR-DB-NAME
+YOUR-DB-PASSWORD
+YOUR-DB-USERNAME
+```
+
+# Passenger and Nginx
+
+# Final Configurations for OTP Buddy
+
 # Updating
 
 <How to update to a new release.>
