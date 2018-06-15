@@ -139,8 +139,95 @@ YOUR-DB-USERNAME
 ```
 
 # Passenger and Nginx
+This setup guide is based on:   https://www.phusionpassenger.com/library/install/nginx/install/oss/el7/
+
+### Step 1: Enable EPEL
+
+```
+sudo yum install -y epel-release yum-utils
+sudo yum-config-manager --enable epel
+sudo yum clean all && sudo yum update -y
+```
+
+If on RHEL, do this as well.
+```
+sudo subscription-manager register --username $RHN_USERNAME --password $RHN_PASSWORD
+POOL=`sudo subscription-manager list --available --all | sed '/^Pool ID:/!d;s/^.*: *//'`
+sudo subscription-manager attach --pool="$POOL"
+sudo subscription-manager repos --enable rhel-7-server-optional-rpms
+```
+### Step 2: repair potential system issues
+
+### Step 3: install Passenger packages
+```
+sudo yum install -y pygpgme curl
+
+sudo curl --fail -sSLo /etc/yum.repos.d/passenger.repo https://oss-binaries.phusionpassenger.com/yum/definitions/el-passenger.repo
+
+sudo yum install -y nginx passenger || sudo yum-config-manager --enable cr && sudo yum install -y nginx passenger
+```
+### Step 4: enable the Passenger Nginx module and restart Nginx
+
+Edit /etc/nginx/conf.d/passenger.conf and uncomment passenger_root, passenger_ruby and passenger_instance_registry_dir. For example, you may see this:
+
+
+
+```
+sudo yum update -y
+
+date
+# if the output of date is wrong, please follow these instructions to install ntp
+sudo yum install -y ntp
+sudo chkconfig ntpd on
+sudo ntpdate pool.ntp.org
+sudo service ntpd start
+```
 
 # Final Configurations for OTP Buddy
+
+### Set Default Settings
+
+From the root of the otp-buddy directory `/var/otp-buddy`, run the following:
+  
+```
+rake settings:update
+```
+This will set defaults for the following settings:
+* Location of the OTP Server
+* Location of the Landmarks File
+* Location of the Synonyms File
+* Location of the Blacklisted Places File
+* URL of the OtpBuddy Server
+* Global Boundary WKT
+
+Visit the otp-buddy server on port 80 to edit this.  You will likely need to update all of the settings except for the WKT file to point to the actual locations of the files and servers for your instance.
+
+### Update the CallNRide Boundary
+From the admin page, upload the CallNRide boundary shape file. 
+One example currently is hosted here: https://s3.amazonaws.com/rtd-dev-bin/otpcnr.zip
+
+### Edit Mail Settings
+In order for the Synonyms, Landmarks, Stops, and Blacklisted Places loader to send alerts, you will need to configure the mail server.
+
+To do this create a new file at `/var/otp-buddy/config/application.yml, and paste in the contents from below:
+The specific configs will need to be edited to match your email server and google API settings.
+
+```
+defaults: &defaults
+  GOOGLE_PLACES_API_KEY:    "Your Google Places API Key"
+  SMTP_MAIL_ADDR:           'URL for your mail server'
+  SMTP_MAIL_PORT:           '587'
+  SMTP_MAIL_USER_NAME:      'you mail user name'
+  SMTP_MAIL_PASSWORD:       'your mail password'
+  SMTP_MAIL_FROM:           'from address e.g., admin@rtd-denver.com'
+
+development:
+  <<: *defaults
+
+production:
+  <<: *defaults
+
+```
 
 # Updating
 
