@@ -15,8 +15,21 @@ yum install bzip2 autoconf automake libtool bison iconv-devel sqlite-devel
 ```
 yum install git
 ```
-### Install Ruby
+### Install RVM (Ruby Version Manager)
 ```
 curl -L get.rvm.io | bash -s stable
 ```
+To confirm that RVM was installed properly execute `rvm  --version` and confirm that it does not return an error.
+
 A common error here: <LINK TO IT>
+
+### Install Ruby
+```
+rvm install 2.3.7
+```
+
+### Set Ruby 2.3.7 as Default
+
+```
+rvm use 2.3.7 --default
+```
