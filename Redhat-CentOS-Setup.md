@@ -23,8 +23,6 @@ curl -L get.rvm.io | bash -s stable
 ```
 To confirm that RVM was installed properly execute `rvm  --version` and confirm that it does not return an error.
 
-A common error here: <LINK TO IT>
-
 ### Install Ruby
 ```
 rvm install 2.3.7
