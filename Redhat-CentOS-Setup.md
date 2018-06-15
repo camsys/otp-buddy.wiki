@@ -280,4 +280,12 @@ This file can be set to run in cron job for updates.
 
 # Updating
 
-<How to update to a new release.>
+As new releases are rolled out (Full list here: https://github.com/camsys/otp-buddy/releases), you can update your OTP Buddy instance by doing the following.
+
+```
+cd /var/otp-buddy/
+git checkout tags/vVERSION-NUMNBER -b VERSION-NUMBER
+rake db:migrate 
+sudo service nginx restart
+```
+These commands will checkout the release, update the database (if needed), and restart the server.
