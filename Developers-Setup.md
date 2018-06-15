@@ -1,6 +1,6 @@
 # Prerequisites
 
-* Ruby Version 2.3.1
+* Ruby Version 2.3.7
 * Rails Version 4.2.6
 
 # Setup
