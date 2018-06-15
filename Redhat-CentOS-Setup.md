@@ -44,7 +44,15 @@ cd /var
 git clone https://github.com/camsys/otp-buddy.git
 cd otp-buddy
 ```
-<Check out procedures>
+
+# Checkout the latest release
+Click here: https://github.com/camsys/otp-buddy/releases for a full list of official releases.
+
+Here is an example of how to checkout the v0.1.0 release.
+```
+git checkout tags/v0.1.0 -b 0.1.0
+```
+This will checkout the `v0.1.0` release and put you on a new branch called `0.1.0`.
 
 # Install the Oracle Database Tools
 
@@ -137,6 +145,13 @@ YOUR-DB-NAME (e.g., in the sample used in tnsnames.ora, we used RTDDEV)
 YOUR-DB-PASSWORD
 YOUR-DB-USERNAME
 ```
+
+Initialize the DB schema by running the following:
+
+```
+rake db:schema:load
+```
+
 
 # Passenger and Nginx
 This setup guide is based on:   https://www.phusionpassenger.com/library/install/nginx/install/oss/el7/
