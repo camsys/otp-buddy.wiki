@@ -71,6 +71,19 @@ sudo yum localinstall oracle* --nogpgcheck
 mkdir /usr/lib/oracle/11.2/client64/network/admin -p
 touch /usr/lib/oracle/11.2/client64/network/admin/tnsnames.ora
 ```
+Edit tnsname.ora to connect to your Oracle DB. A sample tnsnames.orga below shows connecting to a database called `RTDDEV`.
+```
+RTDDEV=
+ (DESCRIPTION =
+   (ADDRESS_LIST =
+     (ADDRESS = (PROTOCOL = TCP)(HOST = YOUR-ORACLE-SERVER-URL.COM)(PORT = 1521))
+   )
+ (CONNECT_DATA =
+   (SERVICE_NAME = RTDDEV)
+ )
+)
+```
+
 Create a file at this location `/etc/profile.d/client.sh`
 Edit that file so that it has the following content:
 
