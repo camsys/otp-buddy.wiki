@@ -15,3 +15,7 @@ Install GIT
 ```
 yum install git
 ```
+Install Ruby
+```
+curl -L get.rvm.io | bash -s stable
+```
