@@ -67,6 +67,8 @@ sudo yum localinstall oracle* --nogpgcheck
 ```
 
 ### Configure Oracle Tools
+
+**Configure tnsnames.ora**
 ```
 mkdir /usr/lib/oracle/11.2/client64/network/admin -p
 touch /usr/lib/oracle/11.2/client64/network/admin/tnsnames.ora
@@ -84,6 +86,7 @@ RTDDEV=
 )
 ```
 
+**Configure your client profile**
 Create a file at this location `/etc/profile.d/client.sh`
 Edit that file so that it has the following content:
 
