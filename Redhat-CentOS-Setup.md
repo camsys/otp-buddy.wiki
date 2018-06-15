@@ -228,6 +228,14 @@ production:
   <<: *defaults
 
 ```
+# Setup Updates
+For new stops, landmarks, synonyms, and blacklisted places to be updated, the following task needs to be run.
+
+```
+rake landmarks:load_landmarks_stops_and_synonyms
+```
+
+This file can be set to run in cron job for updates.
 
 # Updating
 
