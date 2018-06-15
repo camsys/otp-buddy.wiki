@@ -157,6 +157,16 @@ sudo subscription-manager attach --pool="$POOL"
 sudo subscription-manager repos --enable rhel-7-server-optional-rpms
 ```
 ### Step 2: repair potential system issues
+```
+sudo yum update -y
+
+date
+# if the output of date is wrong, please follow these instructions to install ntp
+sudo yum install -y ntp
+sudo chkconfig ntpd on
+sudo ntpdate pool.ntp.org
+sudo service ntpd start
+```
 
 ### Step 3: install Passenger packages
 ```
@@ -168,20 +178,30 @@ sudo yum install -y nginx passenger || sudo yum-config-manager --enable cr && su
 ```
 ### Step 4: enable the Passenger Nginx module and restart Nginx
 
-Edit /etc/nginx/conf.d/passenger.conf and uncomment passenger_root, passenger_ruby and passenger_instance_registry_dir. For example, you may see this:
-
-
+Edit `/etc/nginx/conf.d/passenger.conf` to match the below:
 
 ```
-sudo yum update -y
-
-date
-# if the output of date is wrong, please follow these instructions to install ntp
-sudo yum install -y ntp
-sudo chkconfig ntpd on
-sudo ntpdate pool.ntp.org
-sudo service ntpd start
+passenger_root /usr/share/ruby/vendor_ruby/phusion_passenger/locations.ini;
+passenger_ruby /home/centos/.rvm/gems/ruby-2.3.7/wrappers/ruby;
+passenger_instance_registry_dir /var/run/passenger-instreg;
 ```
+
+The `passenger_ruby` entry may be different for each installation.  To find what should be entered in that line for your installation, run the following: 
+
+```
+cd /var/otp-buddy
+passenger-config --ruby-command
+```
+
+### Set Security
+
+If SE Linux is running, you may need to disable it by running
+
+```
+setenforce 0
+```
+
+At this point you can point a browser to your server and view the OTP Buddy Admin Console.
 
 # Final Configurations for OTP Buddy
 
