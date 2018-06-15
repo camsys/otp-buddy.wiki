@@ -87,6 +87,7 @@ RTDDEV=
 ```
 
 **Configure your client profile**
+
 Create a file at this location `/etc/profile.d/client.sh`
 Edit that file so that it has the following content:
 
