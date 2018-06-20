@@ -19,15 +19,19 @@ On the QA server:
 Each time a change is made to the QA branch, you will need to re-run these steps.
 
 # Production Release Procedures
-## Prerequisites 
-Ensure that the line:
-```
-enable_extension "plpgsql"
-```
-is not present in db/schema.rb
+In order to do a production release, you will need to create an official release and then update your production servers.  The following instructions assume that you are creating a new release for version `v0.3.0`
 
-## Update the Version Number
+## Create a Release
+1. Make sure that this line `enable_extension "plpgsql"` has been commented out of schema.rb.
+1. On your release branch, update the version number in application.rb to match release. Drop the `rc.x`  E.g., `v0.3.0` 
+1. Commit the code and push it to GitHub
+1. Create a tag called 'v0.3.0' and push it to GitHub
+1. On GitHub, update the tag to be an official release.  For all releases earlier than `v1.0.0`, the release should be marked as a pre-release. Add notes to the release describing the new work.
+1. Merge your release branch back into `master`.
 
-## Create a New Release 
+## Update Your Server
+1. On your server, checkout the tag called `v0.3.0` from Github.
+1. Run `rake db:migrate` to update your schema
+1. Restart the server.
 
-## Merge the Release Branch back into Master
+
