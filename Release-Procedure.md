@@ -18,7 +18,7 @@ On the QA server:
 
 Each time a change is made to the QA branch, you will need to re-run these steps.
 
-# Production Release Procedures
+# Production Release Procedure
 In order to do a production release, you will need to create an official release and then update your production servers.  The following instructions assume that you are creating a new release for version `v0.3.0`
 
 ## Create a Release
