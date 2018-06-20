@@ -13,7 +13,7 @@ In the following example, we will assume that we are creating a new release cand
 After creating a release branch, you will need to update the QA server.
 On the QA server:
 1. Checkout branch `0.3.0` from Github and ensure that you have the latest code on that branch.
-1. Run `rake db:migrate` to update your schmea
+1. Run `rake db:migrate` to update your schema
 1. Restart the server.
 
 Each time a change is made to the QA branch, you will need to re-run these steps.
