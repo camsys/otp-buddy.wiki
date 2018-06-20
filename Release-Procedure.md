@@ -7,7 +7,7 @@ In the following example, we will assume that we are creating a new release cand
 1. Commit the changes from steps 1 and 2.
 1. Create a release branch called `0.3.0`. Note the missing 'v', this is to distinguish from the tag that will be created as part of the production release, and push it to GitHub.
 
-
+All bug fixes and changes to the QA release should now happen on the QA branch.  Each time the QA branch is updated, you will need to update the `rc.X` number in `application.rb`.
 
 ## Update the QA Server
 After creating a release branch, you will need to update the QA server.
@@ -33,5 +33,10 @@ In order to do a production release, you will need to create an official release
 1. On your server, checkout the tag called `v0.3.0` from Github.
 1. Run `rake db:migrate` to update your schema
 1. Restart the server.
+
+## Note on Patches
+In an ideal world, no bugs will ever be released. However, in the instance that a bug is found and it is not possible to wait for a full QA cycle to fix the bug, then you will need to release a patch. 
+
+To release a patch, follow the same steps for updating QA and Production, however you will be incrementing the third digit in the version number. E.g., a patch to `v0.3.0` will be released as `v0.3.1`.
 
 
