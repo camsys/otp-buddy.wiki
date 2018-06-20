@@ -26,7 +26,7 @@ In order to do a production release, you will need to create an official release
 1. On your release branch, update the version number in application.rb to match release. Drop the `rc.x`  E.g., `v0.3.0` 
 1. Commit the code and push it to GitHub
 1. Create a tag called 'v0.3.0' and push it to GitHub
-1. On GitHub, update the tag to be an official release.  For all releases earlier than `v1.0.0`, the release should be marked as a pre-release. Add notes to the release describing the new work.
+1. On GitHub, update the tag to be an official release.  For all releases earlier than `v1.0.0`, the release should be marked as a pre-release. Add notes to the release describing the new work. The full list of releases is here: https://github.com/camsys/otp-buddy/releases
 1. Merge your release branch back into `master`.
 
 ## Update Your Server
