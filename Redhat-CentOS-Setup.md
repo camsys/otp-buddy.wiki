@@ -147,7 +147,7 @@ YOUR-DB-USERNAME
 Initialize the DB schema by running the following:
 
 ```
-rake db:schema:load
+RAILS_ENV=production rake db:schema:load
 ```
 
 
@@ -231,7 +231,7 @@ At this point you can point a browser to your server and view the OTP Buddy Admi
 From the root of the otp-buddy directory `/var/otp-buddy`, run the following:
   
 ```
-rake settings:update
+RAILS_ENV=production rake settings:update
 ```
 This will set defaults for the following settings:
 * Location of the OTP Server
@@ -273,7 +273,7 @@ production:
 For new stops, landmarks, synonyms, and blacklisted places to be updated, the following task needs to be run.
 
 ```
-rake landmarks:load_landmarks_stops_and_synonyms
+RAILS_ENV=production rake landmarks:load_landmarks_stops_and_synonyms
 ```
 
 This file can be set to run in cron job for updates.
@@ -285,7 +285,7 @@ As new releases are rolled out (Full list here: https://github.com/camsys/otp-bu
 ```
 cd /var/otp-buddy/
 git checkout tags/vVERSION-NUMNBER -b VERSION-NUMBER
-rake db:migrate 
+RAILS_ENV=production rake db:migrate 
 sudo service nginx restart
 ```
 These commands will checkout the release, update the database (if needed), and restart the server.
