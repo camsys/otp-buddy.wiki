@@ -191,6 +191,7 @@ sudo yum install -y nginx passenger || sudo yum-config-manager --enable cr && su
 ```
 ### Step 4: enable the Passenger Nginx module and restart Nginx
 
+#### Edit passenger.conf
 Edit `/etc/nginx/conf.d/passenger.conf` to match the below:
 
 ```
@@ -207,6 +208,82 @@ passenger-config --ruby-command
 ```
 
 Run the following commands to make these changes take effect
+
+#### Edit nginx.conf
+
+Edit `/etc/nginx/nginx.conf` to match the following:
+
+The most important lines are these: 
+
+    `server_name` this should be the url of your server
+    `root` This should point to the public directory of your rails project, e.g., `/var/otp-buddy/public`
+    `passenger_enabled` this should be set to `on`
+
+```
+    # For more information on configuration, see:
+    #   * Official English Documentation: http://nginx.org/en/docs/
+    #   * Official Russian Documentation: http://nginx.org/ru/docs/
+
+    user  nginx;
+    worker_processes  1;
+
+    error_log  /var/log/nginx/error.log;
+
+    pid        /run/nginx.pid;
+
+    events {
+        worker_connections  1024;
+    }
+
+    http {
+        include       /etc/nginx/mime.types;
+        default_type  application/octet-stream;
+
+        log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                          '$status $body_bytes_sent "$http_referer" '
+                          '"$http_user_agent" "$http_x_forwarded_for"';
+
+        access_log  /var/log/nginx/access.log  main;
+
+        sendfile        on;
+        #tcp_nopush     on;
+        keepalive_timeout  65;
+        #gzip  on;
+
+        index   index.html index.htm;
+
+        # Load modular configuration files from the /etc/nginx/conf.d directory.
+        # See http://nginx.org/en/docs/ngx_core_module.html#include
+        # for more information.
+        include /etc/nginx/conf.d/*.conf;
+
+        server {
+            listen       80 default_server;
+            server_name  ec2-54-174-118-44.compute-1.amazonaws.com;
+            root /var/otp-buddy/public;
+	    passenger_enabled on;
+
+            # Load configuration files for the default server block.
+            include /etc/nginx/default.d/*.conf;
+
+            location / {
+            }
+
+            # redirect server error pages to the static page /40x.html
+            #
+            error_page  404 /404.html;
+            location = /40x.html {
+            }
+
+            # redirect server error pages to the static page /50x.html
+            #
+            error_page   500 502 503 504  /50x.html;
+            location = /50x.html {
+            }
+        }
+    }
+```
+#### Restart Nginx
 
 ```
 nginx -s reload
