@@ -215,9 +215,9 @@ Edit `/etc/nginx/nginx.conf` to match the following:
 
 The most important lines are these: 
 
-    `server_name` this should be the url of your server
-    `root` This should point to the public directory of your rails project, e.g., `/var/otp-buddy/public`
-    `passenger_enabled` this should be set to `on`
+`server_name` this should be the url of your server
+`root` This should point to the public directory of your rails project, e.g., `/var/otp-buddy/public`
+`passenger_enabled` this should be set to `on`
 
 ```
     # For more information on configuration, see:
