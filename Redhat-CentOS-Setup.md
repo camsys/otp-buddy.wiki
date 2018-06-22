@@ -206,8 +206,13 @@ The `passenger_ruby` entry may be different for each installation.  To find what
 cd /var/otp-buddy
 passenger-config --ruby-command
 ```
+Run the following to restart the service and make these changes go into effect.
+```
+nginx -s reload
 
-Run the following commands to make these changes take effect
+sudo service nginx restart
+```
+
 
 #### Edit nginx.conf
 
