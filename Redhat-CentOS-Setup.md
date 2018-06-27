@@ -52,6 +52,23 @@ git checkout tags/v0.1.0 -b 0.1.0
 ```
 This will checkout the `v0.1.0` release and put you on a new branch called `0.1.0`.
 
+# Configure secrets.yml
+
+In the `otp-buddy` directory run the following:
+
+```
+RAILS_ENV=production rake secret
+```
+That will print out a big long string.
+
+Then edit the `config/secrets.yml` file (If it doesn’t exist you can create it).  Paste in the two lines below:
+
+```
+production:
+  secret_key_base: THE-BIG-LONG-STRING-FROM-THE-PREVIOUS-COMMAND
+````
+These instructions were copied from [here](https://stackoverflow.com/questions/23180650/how-to-solve-error-missing-secret-key-base-for-production-environment-rai)
+
 # Install the Oracle Database Tools
 
 ### Download Oracle Tools
