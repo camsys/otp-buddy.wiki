@@ -67,7 +67,7 @@ Then edit the `config/secrets.yml` file (If it doesn’t exist you can create it
 production:
   secret_key_base: THE-BIG-LONG-STRING-FROM-THE-PREVIOUS-COMMAND
 ````
-These instructions were copied from [here](https://stackoverflow.com/questions/23180650/how-to-solve-error-missing-secret-key-base-for-production-environment-rai)
+Note: These instructions were copied from [here](https://stackoverflow.com/questions/23180650/how-to-solve-error-missing-secret-key-base-for-production-environment-rai).
 
 # Install the Oracle Database Tools
 
