@@ -321,6 +321,20 @@ If SE Linux is running, you may need to disable it by running
 setenforce 0
 ```
 
+### Set Directory Permissions
+
+Use chmod to give write permissions to the /var/otp-buddy/log directory. The application logs are written to this directory.
+
+Use chmod to give permissions (777) to the rvm ruby gems directory and its files. The location of this directory is installation-specific, but will be something like “/usr/local/rvm/gems/ruby-2.3.7/gems/”. We specifically encountered an error where the directory for the Indirizzo gem needed permissions set (“/usr/local/rvm/gems/ruby-2.3.7/gems/Indirizzo-0.1.7/”).
+
+Refer to this guide for troubleshooting Passenger startup errors related to Ruby:
+https://www.phusionpassenger.com/library/admin/nginx/troubleshooting/ruby/​
+
+These sections are most relevant to the permissions that Passenger needs:
+* ​Upon accessing the web app, Nginx reports a "Permission denied" error
+* The application reports during startup that it cannot find a gem
+* The Rails application reports that it's unable to start because of a permission error​
+
 At this point you can point a browser to your server and view the OTP Buddy Admin Console.
 
 # Final Configurations for OTP Buddy
