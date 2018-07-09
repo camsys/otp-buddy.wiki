@@ -1,5 +1,8 @@
 # QA Release Procedure
 In the following example, we will assume that we are creating a new release candidate for `v0.3.0`
+
+** Do not create a new release branch, until previous release branch has been tagged as an official release.  E.g. do not create branch 0.4.0 until v0.3.0 has been tagged as a release.**
+
 ## Create a Release Branch
 
 1. Make sure that this line `enable_extension "plpgsql"` has been commented out of schema.rb.
