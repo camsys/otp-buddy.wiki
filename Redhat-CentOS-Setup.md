@@ -397,6 +397,7 @@ As new releases are rolled out (Full list here: https://github.com/camsys/otp-bu
 
 ```
 cd /var/otp-buddy/
+git fetch
 git checkout tags/vVERSION-NUMNBER -b VERSION-NUMBER
 RAILS_ENV=production rake db:migrate 
 sudo service nginx restart
